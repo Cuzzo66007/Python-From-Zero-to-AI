@@ -4,7 +4,90 @@
 ## Complete Beginner Course
 
 
+
+**Author:** LevelUp University
+
+
+
+**Version:** 1.0
+
+
+
 ---
+
+
+
+## Course Overview
+
+
+
+By the end of this course you will:
+
+
+
+- Understand Python fundamentals
+
+
+- Write real Python programs
+
+
+- Build automation scripts
+
+
+- Learn object-oriented programming
+
+
+- Use Python for AI workflows
+
+
+- Complete a final project
+
+
+
+---
+
+
+
+## Table of Contents
+
+
+
+1. Resources
+
+
+2. Getting Started
+
+
+3. Python Basics
+
+
+4. Control Flow
+
+
+5. Functions
+
+
+6. Data Structures
+
+
+7. Object-Oriented Programming
+
+
+8. Files & Exceptions
+
+
+9. Automation
+
+
+10. AI with Python
+
+
+11. Final Project
+
+
+
+---
+
 
 
 # Beginner-Friendly Python Lesson: Understanding Resources in Python
@@ -1407,174 +1490,152 @@ By completing this lesson, you'll have a foundational understanding of AI concep
 ---
 
 
-# Final Project: Building Your First Python Application
-
-## Overview
-Congratulations on reaching the final project of this Python course! In this comprehensive lesson, you'll build a simple but functional application that combines all the skills you've learned so far. This project will help solidify your understanding of basic concepts and prepare you for more advanced topics.
-
-### Goals:
-- Understand how to structure a simple Python application.
-- Practice file handling, loops, conditionals, functions, and error handling.
-- Apply what you've learned in a practical scenario.
-
-## Project Description
-You are tasked with creating a **Personal Finance Tracker**. This application will allow users to log their income, expenses, and view their net balance.
-
-### Features:
-1. **Add Income**
-2. **Add Expense**
-3. **View Balance**
+# Python Final Project: Building a Simple To-Do List Application
 
 ## Explanation
 
-### 1. Setting Up the Environment
-Before you start coding, ensure you have Python installed on your machine. You can download it from [python.org](https://www.python.org/downloads/).
+In this final project, we will create a simple to-do list application using Python. This project will help you practice basic concepts such as functions, lists, loops, and user input.
 
-### 2. File Structure
-Organize your project as follows:
+A to-do list is a tool used to keep track of tasks or activities that need to be completed. It's a great way to stay organized and manage your time effectively. For this project, we'll create a simple console-based to-do list application where users can add, view, update, and delete items from their list.
 
-finance_tracker/
-│
-├── finance_app.py
-└── data/
-    └── transactions.txt
+## Examples
 
+Let's start by writing some example code snippets that demonstrate the basic functionality of our to-do list application.
 
-- **transactions.txt**: This file will store the income and expenses.
-
-### 3. Main Functionality
-Let's break down the main functionalities:
-
-#### a. Adding Income/Expense
-Users should be able to input their income or expense, along with a description.
+### Adding Items
 
 python
-def add_transaction(description, amount):
-    with open('data/transactions.txt', 'a') as file:
-        file.write(f"{description},{amount}\n")
+# Initialize an empty list to store tasks
+tasks = []
+
+# Function to add a task
+def add_task(task):
+    tasks.append(task)
+    print(f"Task added: {task}")
+
+# Example usage
+add_task("Buy groceries")
 
 
-#### b. Viewing Balance
-The application should calculate the net balance by reading from `transactions.txt`.
-
-python
-def view_balance():
-    income = 0
-    expense = 0
-    with open('data/transactions.txt', 'r') as file:
-        for line in file:
-            description, amount = line.strip().split(',')
-            if float(amount) > 0:
-                income += float(amount)
-            else:
-                expense -= float(amount)
-    net_balance = income - expense
-    print(f"Income: ${income:.2f}, Expenses: ${expense:.2f}, Net Balance: ${net_balance:.2f}")
-
-
-### 4. User Interaction
-Create a simple menu to interact with the user.
+### Viewing Tasks
 
 python
-def main():
-    while True:
-        print("\nPersonal Finance Tracker")
-        print("1. Add Income")
-        print("2. Add Expense")
-        print("3. View Balance")
-        print("4. Exit")
+# Function to view all tasks
+def view_tasks():
+    if not tasks:
+        print("No tasks found.")
+    else:
+        for index, task in enumerate(tasks):
+            print(f"{index + 1}: {task}")
 
-        choice = input("Choose an option: ")
+# Example usage
+view_tasks()
 
-        if choice == '1':
-            description = input("Enter income description: ")
-            amount = float(input("Enter income amount: "))
-            add_transaction(description, amount)
-        elif choice == '2':
-            description = input("Enter expense description: ")
-            amount = -float(input("Enter expense amount (negative value): "))
-            add_transaction(description, amount)
-        elif choice == '3':
-            view_balance()
-        elif choice == '4':
-            print("Exiting...")
-            break
-        else:
-            print("Invalid option. Please try again.")
+
+### Updating Tasks
+
+python
+# Function to update a task
+def update_task(index, new_task):
+    if 0 <= index < len(tasks):
+        tasks[index] = new_task
+        print(f"Task updated: {new_task}")
+    else:
+        print("Invalid task index.")
+
+# Example usage
+update_task(0, "Buy fresh groceries")
+
+
+### Deleting Tasks
+
+python
+# Function to delete a task
+def delete_task(index):
+    if 0 <= index < len(tasks):
+        removed_task = tasks.pop(index)
+        print(f"Task deleted: {removed_task}")
+    else:
+        print("Invalid task index.")
+
+# Example usage
+delete_task(0)
 
 
 ## Exercises
 
-1. **Enhance the Error Handling**: Modify the `add_transaction` function to handle cases where the input amount is not a valid number.
-2. **Add Transaction Type**: Introduce a field for specifying whether the transaction is an income or expense when adding a new entry.
+1. **Add a function to clear all tasks**:
+   - Create a function `clear_tasks()` that removes all items from the `tasks` list and prints "All tasks cleared."
+
+2. **Modify the `add_task()` function**:
+   - Update the `add_task()` function to add multiple tasks at once if the user enters a comma-separated list of tasks.
+
+3. **Add error handling for invalid inputs**:
+   - Modify the `view_tasks()`, `update_task()`, and `delete_task()` functions to handle cases where the task index is out of range or negative.
 
 ## Quiz
 
-1. What does the 'with' statement do in Python?
-   - A) Opens a file without closing it
-   - B) Automatically handles file opening and closing
-   - C) Reads only text files
-2. How can you modify the `view_balance` function to display each transaction separately?
-3. Why is error handling important when dealing with user input?
+1. What is the purpose of the `tasks` list in our to-do list application?
+2. How do you add a new task to the `tasks` list using the provided code?
+3. Write the Python code to delete all tasks from the `tasks` list.
+4. What will happen if you try to update or delete a task with an index that is out of range?
 
 ## Homework
 
-1. **Expand Functionality**: Add a feature to delete transactions.
-2. **User Authentication**: Implement a simple authentication system so that different users have their own separate data files.
+Create a complete to-do list application based on what you've learned in this lesson. Your application should include:
 
-## Correct Python Code
+- Functions for adding, viewing, updating, deleting, and clearing tasks.
+- Proper error handling for invalid inputs.
+- A user-friendly interface where users can interact with the to-do list using simple commands.
 
-Here is the complete `finance_app.py` code for your reference:
+Here is a template to get you started:
 
 python
-def add_transaction(description, amount):
-    with open('data/transactions.txt', 'a') as file:
-        file.write(f"{description},{amount}\n")
+# Initialize an empty list to store tasks
+tasks = []
 
-def view_balance():
-    income = 0
-    expense = 0
-    with open('data/transactions.txt', 'r') as file:
-        for line in file:
-            description, amount = line.strip().split(',')
-            if float(amount) > 0:
-                income += float(amount)
-            else:
-                expense -= float(amount)
-    net_balance = income - expense
-    print(f"Income: ${income:.2f}, Expenses: ${expense:.2f}, Net Balance: ${net_balance:.2f}")
+# Add your functions here
 
 def main():
     while True:
-        print("\nPersonal Finance Tracker")
-        print("1. Add Income")
-        print("2. Add Expense")
-        print("3. View Balance")
-        print("4. Exit")
+        print("\nOptions:")
+        print("1. Add task")
+        print("2. View tasks")
+        print("3. Update task")
+        print("4. Delete task")
+        print("5. Clear all tasks")
+        print("6. Exit")
 
-        choice = input("Choose an option: ")
+        choice = input("Enter your choice: ")
 
         if choice == '1':
-            description = input("Enter income description: ")
-            amount = float(input("Enter income amount: "))
-            add_transaction(description, amount)
+            # Add task code here
+            pass
         elif choice == '2':
-            description = input("Enter expense description: ")
-            amount = -float(input("Enter expense amount (negative value): "))
-            add_transaction(description, amount)
+            # View tasks code here
+            pass
         elif choice == '3':
-            view_balance()
+            # Update task code here
+            pass
         elif choice == '4':
-            print("Exiting...")
+            # Delete task code here
+            pass
+        elif choice == '5':
+            # Clear all tasks code here
+            pass
+        elif choice == '6':
+            print("Exiting the application.")
             break
         else:
-            print("Invalid option. Please try again.")
+            print("Invalid choice. Please try again.")
 
 if __name__ == "__main__":
     main()
 
 
-That's it! You've completed your first Python application. Remember, practice is key to becoming proficient in programming. Feel free to enhance and expand this project based on your own ideas!
+Implement the missing parts of the `main()` function and any other required functions to create a fully functional to-do list application.
+
+Good luck, and have fun with your project!
 
 
 
