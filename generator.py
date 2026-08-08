@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import re 
 import urllib.error
 import urllib.request
 
@@ -22,10 +23,13 @@ for prompt_file in prompt_files:
     request_body = {
         "model": MODEL,
         "prompt": (
-            "Create a polished beginner-friendly Python lesson in Markdown.\n"
-            "Include clear explanations, examples, exercises, a quiz, "
-            "homework, and correct Python code.\n\n"
-            f"{prompt}"
+           "Create a polished beginner-friendly Python lesson in Markdown.\n"
+"Wrap EVERY Python code example inside Markdown code fences like:\n"
+"```python\n"
+"# code here\n"
+"```\n\n"
+"Include clear explanations, examples, exercises, a quiz, homework, and correct Python code.\n\n"
+f"{prompt}"
         ),
         "stream": False,
     }
@@ -48,16 +52,14 @@ for prompt_file in prompt_files:
         ) from error
 
     lesson = result.get("response", "").strip()
-    lesson = lesson.replace("```markdown", "")
-    lesson = lesson.replace("```", "")
     lesson = lesson.strip()
 
 # Remove AI conversational intro before the first Markdown heading
-if "#" in lesson:
+if lesson.find("#") != -1:
     lesson = lesson[lesson.find("#"):]
+    lesson = lesson.strip()
 
-    if not lesson:
-        raise SystemExit("Ollama returned an empty response.")
+
 
     output_file = OUTPUT / prompt_file.name
     output_file.write_text(lesson, encoding="utf-8")

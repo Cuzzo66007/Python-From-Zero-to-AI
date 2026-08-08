@@ -1490,152 +1490,125 @@ By completing this lesson, you'll have a foundational understanding of AI concep
 ---
 
 
-# Python Final Project: Building a Simple To-Do List Application
+# Lesson 10: Final Project - Building a Simple Text-Based Adventure Game
+
+## Introduction
+
+Congratulations! You've made it to the final lesson of our Python course. In this project, you will create a simple text-based adventure game using Python. This project will help you apply all the concepts you've learned in the previous lessons, including loops, conditionals, functions, and file handling.
 
 ## Explanation
 
-In this final project, we will create a simple to-do list application using Python. This project will help you practice basic concepts such as functions, lists, loops, and user input.
+A text-based adventure game is an interactive fiction game where players navigate through a world by typing commands. The game describes what they see, hear, and experience based on the choices they make.
 
-A to-do list is a tool used to keep track of tasks or activities that need to be completed. It's a great way to stay organized and manage your time effectively. For this project, we'll create a simple console-based to-do list application where users can add, view, update, and delete items from their list.
+Here's a step-by-step guide to building your own simple text-based adventure game:
+
+1. **Define the Game World**: Create a map of the game world with different locations.
+2. **Create Player Movement**: Allow the player to move between locations.
+3. **Add Descriptions**: Provide descriptions for each location.
+4. **Implement Choices**: Let the player make choices that affect the story.
+5. **End the Game**: Define how the game ends based on the player's actions.
 
 ## Examples
 
-Let's start by writing some example code snippets that demonstrate the basic functionality of our to-do list application.
+Let's start with a simple example of defining locations and allowing movement between them:
 
-### Adding Items
+```python
+# Define the game world
+locations = {
+    "town": "You are in the middle of a small town.",
+    "forest": "You are deep in a dense forest.",
+    "castle": "You have reached an ancient castle."
+}
 
-python
-# Initialize an empty list to store tasks
-tasks = []
+# Player's starting location
+current_location = "town"
 
-# Function to add a task
-def add_task(task):
-    tasks.append(task)
-    print(f"Task added: {task}")
-
-# Example usage
-add_task("Buy groceries")
-
-
-### Viewing Tasks
-
-python
-# Function to view all tasks
-def view_tasks():
-    if not tasks:
-        print("No tasks found.")
+# Game loop
+while True:
+    print(locations[current_location])
+    
+    # Get player input
+    move = input("Where do you want to go? (north/east/south/west): ").lower()
+    
+    if move == "north":
+        current_location = "castle"
+    elif move == "south":
+        current_location = "forest"
     else:
-        for index, task in enumerate(tasks):
-            print(f"{index + 1}: {task}")
-
-# Example usage
-view_tasks()
-
-
-### Updating Tasks
-
-python
-# Function to update a task
-def update_task(index, new_task):
-    if 0 <= index < len(tasks):
-        tasks[index] = new_task
-        print(f"Task updated: {new_task}")
-    else:
-        print("Invalid task index.")
-
-# Example usage
-update_task(0, "Buy fresh groceries")
-
-
-### Deleting Tasks
-
-python
-# Function to delete a task
-def delete_task(index):
-    if 0 <= index < len(tasks):
-        removed_task = tasks.pop(index)
-        print(f"Task deleted: {removed_task}")
-    else:
-        print("Invalid task index.")
-
-# Example usage
-delete_task(0)
-
+        print("You can't go that way.")
+```
 
 ## Exercises
 
-1. **Add a function to clear all tasks**:
-   - Create a function `clear_tasks()` that removes all items from the `tasks` list and prints "All tasks cleared."
-
-2. **Modify the `add_task()` function**:
-   - Update the `add_task()` function to add multiple tasks at once if the user enters a comma-separated list of tasks.
-
-3. **Add error handling for invalid inputs**:
-   - Modify the `view_tasks()`, `update_task()`, and `delete_task()` functions to handle cases where the task index is out of range or negative.
+1. **Extend the Game World**: Add more locations to the game world and connect them with different directions.
+2. **Add Descriptions**: Write detailed descriptions for each location.
+3. **Implement Choices**: Allow the player to make choices at certain points in the game.
 
 ## Quiz
 
-1. What is the purpose of the `tasks` list in our to-do list application?
-2. How do you add a new task to the `tasks` list using the provided code?
-3. Write the Python code to delete all tasks from the `tasks` list.
-4. What will happen if you try to update or delete a task with an index that is out of range?
+1. What is a text-based adventure game?
+   - A game where players navigate through a world by typing commands.
+   - A game played on a computer screen with graphics.
+   - A game played with physical controllers.
+
+2. Which Python construct allows you to create an endless loop until a specific condition is met?
+   - `while True`
+   - `for i in range()`
+   - `if statement`
+
+3. How do you get input from the player in Python?
+   - `input("Your prompt here")`
+   - `print("Your message here")`
+   - `raw_input("Your prompt here")` (only available in Python 2)
 
 ## Homework
 
-Create a complete to-do list application based on what you've learned in this lesson. Your application should include:
+Create a simple text-based adventure game with at least three locations and allow the player to make choices that lead to different endings. Here's an example of what your homework might look like:
 
-- Functions for adding, viewing, updating, deleting, and clearing tasks.
-- Proper error handling for invalid inputs.
-- A user-friendly interface where users can interact with the to-do list using simple commands.
+```python
+# Define the game world
+locations = {
+    "forest": "You are deep in a dense forest. There is a path leading north.",
+    "river": "You have reached a river. You can cross it or follow it downstream.",
+    "village": "You have arrived at a small village."
+}
 
-Here is a template to get you started:
+# Player's starting location
+current_location = "forest"
 
-python
-# Initialize an empty list to store tasks
-tasks = []
-
-# Add your functions here
-
-def main():
-    while True:
-        print("\nOptions:")
-        print("1. Add task")
-        print("2. View tasks")
-        print("3. Update task")
-        print("4. Delete task")
-        print("5. Clear all tasks")
-        print("6. Exit")
-
-        choice = input("Enter your choice: ")
-
-        if choice == '1':
-            # Add task code here
-            pass
-        elif choice == '2':
-            # View tasks code here
-            pass
-        elif choice == '3':
-            # Update task code here
-            pass
-        elif choice == '4':
-            # Delete task code here
-            pass
-        elif choice == '5':
-            # Clear all tasks code here
-            pass
-        elif choice == '6':
-            print("Exiting the application.")
+# Game loop
+while True:
+    print(locations[current_location])
+    
+    # Get player input
+    if current_location == "forest":
+        move = input("Do you want to go north (n) or stay in the forest (s)? ").lower()
+        if move == "n":
+            current_location = "river"
+        elif move == "s":
+            print("You decide to stay and enjoy the peace.")
             break
-        else:
-            print("Invalid choice. Please try again.")
+    elif current_location == "river":
+        move = input("Do you want to cross the river (c) or follow it downstream (d)? ").lower()
+        if move == "c":
+            current_location = "village"
+        elif move == "d":
+            print("You follow the river and find a hidden treasure!")
+            break
+    elif current_location == "village":
+        print("The village people welcome you warmly. You have completed your adventure.")
+        break
 
-if __name__ == "__main__":
-    main()
+print("Thank you for playing!")
+```
 
+## Conclusion
 
-Implement the missing parts of the `main()` function and any other required functions to create a fully functional to-do list application.
+Congratulations on completing this final project! You now have a working text-based adventure game that demonstrates the use of loops, conditionals, and functions in Python. Feel free to expand upon your game by adding more locations, descriptions, and choices to make it even more engaging.
 
-Good luck, and have fun with your project!
+Remember, practice makes perfect. Keep coding and creating amazing projects!
+
+Happy coding!
 
 
 
